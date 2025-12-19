@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorya | Yazılım Hizmetleri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="algorya.css">
+</head>
+<body>
+    <!-- UI Toggle Button - Always Visible -->
+    <button class="ui-toggle-btn" id="uiToggleBtn" aria-label="Toggle UI Visibility">
+        <svg viewBox="0 0 24 24" id="eyeIcon">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+
+    <!-- Header -->
+    <header class="ui-element" style="height: 15%;">
+        <div class="logo" "> <img src="images/Analogo-Photoroom.png" alt="logo" style="width: 20%;"></div>
+        <nav id="mainNav">
+            <a onclick="openOverlay('about')">Hakkımızda</a>
+            <a onclick="openOverlay('testimonials')">Vizyonumuz</a>
+            <a onclick="openOverlay('contact')">İletişim</a>
+            <button class="fullscreen-btn" id="fullscreenBtn" aria-label="Toggle Fullscreen">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                </svg>
+            </button>
+        </nav>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Slider -->
+    <div class="slider-wrapper">
+        <div class="slider-container" id="slider">
+            <!-- Slide 1 -->
+            <div class="slide active" data-index="0">
+                <div class="parallax-layer background-layer">
+                    <img src="images/content1.avif" alt="Mountains">
+                </div>
+                <div class="image-info ui-element">
+                    <h2>Algorya Yazılım Hizmetleri</h2>
+                    <p>Algorya Yazılım Hizmetleri, dijital dönüşüm odaklı, yenilikçi ve profesyonel yazılım çözümleri sunan bir teknoloji firmasıdır.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" data-index="1">
+                <div class="parallax-layer background-layer">
+                    <img src="images/Content2.jpg" alt="Forest">
+                </div>
+                <div class="image-info ui-element">
+                    <p>Algorya Yazılım Hizmetleri, uzmanlığı ve stratejik yaklaşımıyla, müşteri memnuniyetini esas alan katma değerli yazılım çözümleri üretir.</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" data-index="2">
+                <div class="parallax-layer background-layer">
+                    <img src="images/Content3.jpg" alt="Ocean">
+                </div>
+                <div class="image-info ui-element">                
+                    <p>Algorya Yazılım Hizmetleri olarak vizyonumuz; şeffaflık ve güvenilirlik ilkeleriyle, yenilikçi projeler üreterek iş ortaklarımızın dijital dünyada güçlü ve sürdürülebilir bir konum elde etmelerine katkı sağlamaktır.</p>
+                </div>
+            </div>
+
+           
+
+            <!-- Navigation -->
+            <div class="nav-arrow prev ui-element">‹</div>
+            <div class="nav-arrow next ui-element">›</div>
+
+            <!-- Dots -->
+            <div class="dots-container ui-element">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Parallax Shapes -->
+    <div class="parallax-shape shape-1 ui-element"></div>
+    <div class="parallax-shape shape-2 ui-element"></div>
+
+    <!-- Play/Pause Button -->
+    <button class="play-pause-btn ui-element" id="playPauseBtn" aria-label="Play/Pause Slideshow">
+        <svg viewBox="0 0 24 24">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+        </svg>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container ui-element">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Duration Controls -->
+    <div class="duration-controls ui-element">
+        <button class="duration-btn" id="decreaseDuration" aria-label="Decrease Duration">−</button>
+        <div class="duration-display" id="durationDisplay">5<span>s</span></div>
+        <button class="duration-btn" id="increaseDuration" aria-label="Increase Duration">+</button>
+    </div>
+
+    <!-- About Overlay -->
+    <div class="overlay" id="aboutOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('about')">×</button>
+            <h2>Hakkımızda</h2>
+            <p>Algorya Yazılım Hizmetleri, kurumların dijital dönüşüm süreçlerine değer katmak ve iş süreçlerini teknoloji ile daha verimli hale getirmek amacıyla kurulmuş bir yazılım firmasıdır. Kurulduğumuz günden bu yana; yenilikçi bakış açısı, güncel teknolojilere hâkim teknik altyapısı ve çözüm odaklı yaklaşımı ile farklı sektörlerde faaliyet gösteren işletmelere profesyonel yazılım hizmetleri sunmaktayız.</p>
+            <p>Web tabanlı uygulama geliştirme, özel yazılım çözümleri, sistem entegrasyonları ve teknik danışmanlık başta olmak üzere; her projeyi detaylı analiz ederek müşteriye özel çözümler üretmeyi temel ilke ediniyoruz. Geliştirdiğimiz yazılımlar; performans, güvenlik, sürdürülebilirlik ve kullanıcı deneyimi kriterleri esas alınarak profesyonel standartlarda hayata geçirilmektedir</p>
+            <p>Algorya Yazılım Hizmetleri olarak odak noktamız; müşteri ihtiyaçlarını doğru analiz etmek, iş süreçlerine gerçek anlamda katkı sağlayan yazılımlar geliştirmek ve her projede maksimum verim elde etmektir. Şeffaf iletişim, kalite odaklı çalışma anlayışı ve sürekli gelişim prensibi ile müşterilerimizle uzun soluklu iş ortaklıkları kurmayı önceliğimiz olarak görüyoruz.</p>
+            <p>Bizi motive eden temel unsur; teknoloji aracılığıyla işletmelerin büyümesine katkı sağlamak, dijital dünyada daha güçlü ve rekabetçi hale gelmelerine destek olmaktır. Algorya, yalnızca yazılım geliştiren bir firma değil; aynı zamanda iş ortaklarının dijital yolculuğunda güvenilir bir çözüm ortağı olmayı amaçlamaktadır.</p>
+        </div>
+    </div>
+
+    <!-- Testimonials Overlay -->
+    <div class="overlay" id="testimonialsOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('testimonials')">×</button>
+            <h2>Vizyonumuz</h2>
+            
+            <p>hızla gelişen ve sürekli değişen teknoloji ekosisteminde; yenilikçi yaklaşımı, güçlü teknik altyapısı ve kalite odaklı çalışma anlayışı ile yazılım sektöründe güvenilir, saygın ve tercih edilen bir marka konumuna ulaşmaktır. Bu doğrultuda, kurumların dijital dönüşüm süreçlerine stratejik değer katan, güncel teknolojilerle geliştirilen, yüksek performanslı ve güvenli yazılım çözümleri sunmayı hedefliyoruz.</p>
+            <p>Değişen iş modellerine ve dijital ihtiyaçlara hızlı uyum sağlayabilen, ölçeklenebilir ve sürdürülebilir yazılım altyapıları geliştirerek müşterilerimizin operasyonel süreçlerini daha verimli hale getirmeyi amaçlıyoruz. Aynı zamanda, teknolojiyi yalnızca bir araç olarak değil; iş süreçlerini iyileştiren, rekabet gücünü artıran ve uzun vadeli başarıyı destekleyen stratejik bir unsur olarak ele alıyoruz.</p>
+            <p>Algorya Yazılım Hizmetleri olarak vizyonumuz; şeffaflık, güvenilirlik ve sürekli gelişim ilkeleri doğrultusunda, yenilikçi projeler üreterek iş ortaklarımızın dijital dünyada güçlü ve kalıcı bir konum elde etmelerine katkı sağlamak ve teknolojiye yön veren çözümlerle sektörde sürdürülebilir değer üretmektir.</p>
+        </div>
+    </div>
+
+    <!-- Contact Overlay -->
+   <div class="overlay" id="contactOverlay">
+    <div class="overlay-content" style="position: relative;">
+        <button class="close-btn" onclick="closeOverlay('contact')">×</button>
+        <h2>Bize Ulaşın</h2>
+
+        <p>
+            Çözümlerinizi ve projelerinizi hayata geçirmek istiyorsanız, 
+            Algorya Yazılım Hizmetleri ile iletişime geçebilirsiniz. 
+            Bizlere Instagram hesabımız üzerinden ulaşarak, 
+            ihtiyaçlarınıza özel profesyonel yazılım çözümleri hakkında 
+            detaylı bilgi alabilirsiniz.
+        </p>
+
+        <!-- Görsel -->
+        <a 
+    href="https://www.instagram.com/algoryabilisim/" 
+    target="_blank"
+    style="
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        display: inline-block;
+    "
+>
+    <img 
+        src="images/Instagram.png" 
+        alt="Algorya Yazılım Instagram"
+        style="
+            width: 70px;
+            height: auto;
+            opacity: 0.9;
+            cursor: pointer;
+        "
+    >
+</a>
+
+    </div>
+</div>
+
+
+    <!-- Privacy Overlay -->
+    <div class="overlay" id="privacyOverlay">
+        <div class="overlay-content">
+            <button class="close-btn" onclick="closeOverlay('privacy')">×</button>
+            <h2>Privacy Policy</h2>
+            <p>Algorya Yazılım Hizmeteri olarak, gizliliğinizi korumaya ve kişisel bilgilerinizin güvenliğini sağlamaya kararlıyız. Bu Gizlilik Politikası, web sitemizi ziyaret ettiğinizde verilerinizi nasıl topladığımızı, kullandığımızı ve koruduğumuzu açıklamaktadır.</p>
+            
+            <p><strong>Topladığımız Bilgiler: </strong> Web sitemizdeki formlar aracılığıyla bizimle iletişime geçtiğinizde adınız, e-posta adresiniz ve verdiğiniz diğer bilgiler gibi kişisel bilgilerinizi toplayabiliriz. Ayrıca, analiz amacıyla tarayıcı türü, IP adresi ve ziyaret edilen sayfalar gibi kişisel olmayan bilgileri de toplarız.</p>
+            
+            <p><strong>Bilgilerinizi Nasıl Kullanıyoruz: </strong> Topladığımız bilgiler, sorularınıza yanıt vermek, web sitesi deneyiminizi iyileştirmek ve galerimizle ilgili ara sıra güncellemeler göndermek (yalnızca onay verdiyseniz) için kullanılır. Kişisel bilgilerinizi asla üçüncü taraflara satmıyor, takas etmiyor veya kiralamıyoruz.</p>
+            
+            <p><strong>Veri Güvenliği:</strong> Kişisel bilgilerinizi yetkisiz erişime, ifşaya veya kötüye kullanıma karşı korumak için sektör standardı güvenlik önlemleri uyguluyoruz. Tüm form gönderimleri güvenli bir şekilde iletilir.</p>
+            
+            <p><strong>Çerezler:</strong> Web sitemiz, kullanıcı deneyimini geliştirmek ve web sitesi analizlerini izlemek için çerezler kullanabilir. Tarayıcı ayarlarınızdan çerezleri devre dışı bırakabilirsiniz, ancak bu bazı web sitesi işlevlerini etkileyebilir.</p>
+            
+            <p><strong>Üçüncü Taraf Hizmetleri:</strong> Görsel barındırma için Unsplash'ı kullanıyoruz ve Unsplash'ın kendi gizlilik politikaları olabilir. Görsel içeriğiyle ilgili endişeleriniz varsa, Unsplash'ın şartlarını incelemenizi öneririz.</p>
+            
+            <p><strong>Haklarınız: </strong> Hakkınızda tuttuğumuz kişisel bilgilere erişme, bunları düzeltme veya silme hakkına sahipsiniz. Bu haklarınızı kullanmak için lütfen iletişim formumuz aracılığıyla bizimle iletişime geçin.</p>
+            
+            <p><strong>Bu Politikada Değişiklikler:</strong> Bu Gizlilik Politikasını zaman zaman güncelleyebiliriz. Herhangi bir değişiklik, güncellenmiş revizyon tarihiyle birlikte bu sayfada yayınlanacaktır.</p>
+            
+            <p>Bu Gizlilik Politikası ile ilgili herhangi bir sorunuz varsa, lütfen bizimle iletişime geçmekten çekinmeyin.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="ui-element">
+        <p>Copyright © 2026 Algorya Yazılım Hizmetleri | <a href="#" onclick="openOverlay('privacy'); return false;">Privacy</a> | Design: Algorya Yazılım Hizmetleri</p>
+    </footer>
+
+    <!--Slider scripti-->
+<script src="algorya-scripts.js"></script>
+</body>
+</html>
